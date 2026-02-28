@@ -1,5 +1,5 @@
 
-# TaskTrackr
+# TaskTracker
 
 A production-ready full‑stack task management app with authentication, REST API (OpenAPI/Swagger), Docker, CI, and a React + TypeScript frontend. Built with Express + Prisma + PostgreSQL on the backend.
 

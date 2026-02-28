@@ -1,0 +1,31 @@
+
+import express from 'express';
+import helmet from 'helmet';
+import morgan from 'morgan';
+import cors from 'cors';
+import cookieParser from 'cookie-parser';
+import rateLimit from 'express-rate-limit';
+import swaggerUi from 'swagger-ui-express';
+import './loadEnv';
+import { specs } from './swagger';
+import { router as authRouter } from './routes/auth';
+import { router as tasksRouter } from './routes/tasks';
+import { errorHandler, notFound } from './utils/errors';
+import { requireAuth } from './middleware/auth';
+
+const app = express();
+app.use(helmet());
+app.use(morgan('combined'));
+app.use(express.json());
+app.use(cookieParser(process.env.COOKIE_SECRET));
+app.use(cors({ origin: process.env.CORS_ORIGIN, credentials: true }));
+const limiter = rateLimit({ windowMs: 60*1000, max: 120, standardHeaders: true, legacyHeaders: false });
+app.use(limiter);
+app.get('/api/health', (_req, res) => res.json({ ok: true }));
+app.use('/api/docs', swaggerUi.serve, swaggerUi.setup(specs));
+app.use('/api/auth', authRouter);
+app.use('/api/tasks', tasksRouter);
+app.get('/api/me', requireAuth, (req, res) => { /* @ts-ignore */ res.json({ user: { id: req.user.id, email: req.user.email } }); });
+app.use(notFound);
+app.use(errorHandler);
+export default app;

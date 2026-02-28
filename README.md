@@ -61,7 +61,6 @@ open http://localhost  # Frontend on port 80 through NGINX
 ├── frontend/        # React + Vite + TS SPA
 ├── nginx/           # NGINX reverse proxy & static hosting
 ├── docker-compose.yml
-├── .github/workflows/ci.yml
 └── docs/            # Architecture, security, and API docs
 ```
 

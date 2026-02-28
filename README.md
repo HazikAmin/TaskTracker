@@ -13,7 +13,6 @@ A production-ready full‑stack task management app with authentication, REST AP
 - 🔄 Prisma ORM with migrations + seed script
 - 🧹 ESLint + Prettier, TypeScript everywhere
 - 🚀 NGINX static hosting + reverse proxy for API
-- ⚙️ GitHub Actions for CI: lint, test, build, docker build
 
 ## Quick Start (Docker)
 ```bash
